@@ -34,10 +34,10 @@ As an unauthorized user, I want to be able to login to the website via a form, s
     * When I refresh the homepage at the `/` route
     * Then I will still be logged in
 6. Given that I am a logged-out user
-    * I'm unable to leave reviews, bookmark books, or edit my read status
+    * I'm unable to publish blog posts, reblog other postings, or edit my blog posts.
 
 ## Sign Up
-As an unauthorized user, I want to be able to sign up for the website via a signup form, so that I can access TrippyReads.
+As an unauthorized user, I want to be able to sign up for the website via a signup form, so that I can access Kawaii.
 
 ### Acceptance Criteria
 1. Given that I'm a user who has not signed up yet and
