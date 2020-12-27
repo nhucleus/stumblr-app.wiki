@@ -1,0 +1,97 @@
+Schema for PostgresQL using Sequelize ORM.
+
+## `Users`
+| Column Name    | Data Type | Details                        |
+|----------------|:---------:|--------------------------------|
+| id             | integer   | not null, primary key          |
+| firstName      | string    | not null                       |
+| lastName       | string    | not null                       |
+| lastIp         | string    | not null                       |
+| username       | string    | not null, indexed, unique      |
+| email          | string    | not null, indexed, unique      | 
+| hashedPassword | string    | not null                       |
+| createdAt      | datetime  | not null                       |
+| updatedAt      | datetime  | not null                       |
+
+* unique username
+* unique email
+
+
+## `Blogs`
+| Column Name | Data Type | Details                               |
+|-------------|:---------:|---------------------------------------|
+| id          |  integer  | not null, primary key                 |
+| userId      |  integer  | not null, indexed, foreign key        |
+| title       |   string  | not null, unique                      |
+| handle      |   string  | not null, indexed, unique             |
+| isPrivate   |    enum   | not null, values: 'public', 'private' |
+| password    |   string  | N/A                                   |
+| createdAt   |  datetime | not null                              |
+| updatedAt   |  datetime | not null                              |
+
+
+## `Posts`
+| Column Name       | Data Type | Details                                                                      |
+|-------------------|:---------:|------------------------------------------------------------------------------|
+| id                |  integer  | not null, primary key                                                        |
+| userId            |  integer  | not null, indexed, foreign key                                               |
+| blogId            |  integer  | not null, indexed, foreign key                                               |
+| title             |   string  | no constraints                                                               |
+| body              |    text   | no constraints                                                               |
+| quote             |    text   | no constraints                                                               |
+| quoteSource       |    text   | no constraints                                                               |
+| linkUrl           |   string  | no constraints                                                               |
+| linkTitle         |    text   | no constraints                                                               |
+| linkCaption       |    text   | no constraints                                                               |
+| chatTitle         |    text   | no constraints                                                               |
+| chatBody          |    text   | no constraints                                                               |
+| audioExternalLink |   string  | no constraints                                                               |
+| audioFileId       |  integer  | unique                                                                       |
+| videoEmbedCode    |    text   | no constraints                                                               |
+| postStatus        |    enum   | not null, values: 'draft', 'published', 'scheduled', 'preview'               |
+| postType          |    enum   | not null, values: 'text', 'photo', 'quote', 'link', 'chat', 'audio', 'video' |
+| publishDate       |  datetime | no constraints                                                               |
+| createdAt         |  datetime | not null                                                                     |
+| updatedAt         |  datetime | not null                                                                     |
+
+
+## `User Blogs`
+| Column Name           | Data Type | Details                       |
+|-----------------------|:---------:|-------------------------------|
+| id                    |  integer  | not null, primary key         |
+| userId                |  integer  | not null, foreign key         |
+| fullPrivileges        |    enum   | not null, values: 'yes', 'no' |
+| contributorPrivileges |    enum   | not null, values: 'yes', 'no' |
+| moderationPrivileges  |    enum   | not null, values: 'yes', 'no' |
+
+## `Images`
+| Column Name | Data Type | Details               |
+|-------------|:---------:|-----------------------|
+| id          |  integer  | not null, primary key |
+| userId      |  integer  | not null, foreign key |
+| url         |   string  | not null              |
+| smallSize   |   string  | no constraints        |
+| mediumSize  |   string  | no constraints        |
+| caption     |   string  | no constraints        |
+| createdAt   | datetime  | not null              |
+| updatedAt   | datetime  | not null              |
+
+## `Posts Images`
+| Column Name | Data Type | Details               |
+|-------------|:---------:|-----------------------|
+| postId      |  integer  | not null, foreign key |
+| imageId     |  integer  | not null, foreign key |
+
+## `Tags`
+| Column Name | Data Type | Details               |
+|-------------|:---------:|-----------------------|
+| id          |  integer  | not null, primary key |
+| name        |   string  | no constraints        |
+| slug        |   string  | indexed, unique       |
+
+
+## `PostsTags`
+| Column Name | Data Type | Details               |
+|-------------|:---------:|-----------------------|
+| postId      |  integer  | not null, foreign key |
+| tagId       |  integer  | not null, foreign key |
