@@ -2,7 +2,7 @@ Welcome to the Kawaii app wiki!
 
 This project will be based off of [Tumblr](http://www.tumblr.com).
 
-Kawaii, a [Tumblr](http://www.tumblr.com) clone, is an application that has a cute aesthetic where users can make blog posts and share their creations with others around the world!
+Stumblr, a [Tumblr](http://www.tumblr.com) clone, is an application that has a pastel aesthetic where users can make blog posts and share their creations with others around the world! _Stumblr, where you stumble upon posts._
 
 ## [Feature List](./MVP-Feature-List)
 List of features needed for the minimum viable product, MVP.
