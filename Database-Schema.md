@@ -7,8 +7,8 @@ Schema for PostgresQL using Sequelize ORM.
 | firstName      | string    | not null                       |
 | lastName       | string    | not null                       |
 | lastIp         | string    | not null                       |
-| username       | string    | not null, indexed, unique      |
-| email          | string    | not null, indexed, unique      |
+| username       | string    | not null, indexed, foreign key |
+| email          | string    | not null, indexed, foreign key |
 | profilePic     | string    | no constraints                 |
 | hashedPassword | string    | not null                       |
 | createdAt      | datetime  | not null                       |
@@ -109,11 +109,11 @@ Schema for PostgresQL using Sequelize ORM.
 
 
 ## `Tags`
-| Column Name | Data Type | Details               |
-|-------------|:---------:|-----------------------|
-| id          |  integer  | not null, primary key |
-| name        |   string  | no constraints        |
-| slug        |   string  | indexed, unique       |
+| Column Name | Data Type | Details                  |
+|-------------|:---------:|--------------------------|
+| id          |  integer  | not null, primary key    |
+| name        |   string  | not null                 |
+| slug        |   string  | not null, indexed, unique|
 
 * `slug` will be unique value of tag name (i.e. name value: Stumblr Blog, slug value: stumblr-blog)
 
@@ -129,13 +129,13 @@ Schema for PostgresQL using Sequelize ORM.
 
 
 ## `Likes`
-| Column Name | Data Type | Details               |
-|-------------|:---------:|-----------------------|
-| id          |  integer  | not null, primary key |
-| userId      |  integer  | not null, foreign key |
-| postId      |  integer  | not null, foreign key |
-| createdAt   | datetime  | not null              |
-| updatedAt   | datetime  | not null              |
+| Column Name | Data Type | Details                        |
+|-------------|:---------:|--------------------------------|
+| id          |  integer  | not null, primary key          |
+| userId      |  integer  | not null, foreign key          |
+| postId      |  integer  | not null, foreign key          |
+| createdAt   | datetime  | not null                       |
+| updatedAt   | datetime  | not null                       |
 
 * `userId` references `Users` table
 * `postId` references `Posts` table
