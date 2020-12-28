@@ -6,19 +6,19 @@
 
 ## 3. Users
 * Logged in users can publish blog posts
+* Logged in users can like and reblog other posts
+* Logged in users have the privilege to create blogs
+* Users can assign privileges to other users to edit their blogs
+* Logged in users can view blog posts on their home page
+* Outside users can view blog posts within the search feature
 
 ## 4. Blogs
-* Users have their own blogs
+* Blogs have their own unique handle/url
+* Blogs can be public or private with a password
 
 ## 5. Posts
-* Logged in users and outside users can view blog posts within the search feature
-* Posts can be of images or text
-
-## 6. Post Comments
-* Users can leave comments on other blog posts
-
-## 7. Post Tags
-* Users can add tags to their blog posts
-
-## 8. Post Categories
-* Users can choose a category for their blog post
+* Posts can be of text, quotes, links, chats, audio, and videos
+* Posts can have statuses as published, draft, scheduled, or preview
+* Posts have publish dates
+* Posts can have comments from other users
+* Posts can have slug tags created by their owners
