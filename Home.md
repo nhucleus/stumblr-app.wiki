@@ -1,4 +1,4 @@
-Welcome to the Kawaii app wiki!
+Welcome to the Stumblr app wiki!
 
 This project will be based off of [Tumblr](http://www.tumblr.com).
 
