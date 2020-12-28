@@ -9,7 +9,7 @@ Schema for PostgresQL using Sequelize ORM.
 | lastIp         | string    | not null                       |
 | username       | string    | not null, indexed, unique      |
 | email          | string    | not null, indexed, unique      |
-| profilePic     | blob.     | no constraints                 |
+| profilePic     | blob      | no constraints                 |
 | hashedPassword | string    | not null                       |
 | createdAt      | datetime  | not null                       |
 | updatedAt      | datetime  | not null                       |
