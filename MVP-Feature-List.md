@@ -14,7 +14,7 @@
 ## 4. Blogs
 * Blogs have their own unique handle/url
 * Blogs can be public or private with a password
-* Blogs can have editing privileges for other users
+* Blogs can have editing privileges for other users, aside from the owner
 
 ## 5. Posts
 * Posts can be of text, quotes, links, chats, audio, and videos
