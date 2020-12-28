@@ -8,13 +8,13 @@
 * Logged in users can publish blog posts
 * Logged in users can like and reblog other posts
 * Logged in users have the privilege to create blogs
-* Users can assign privileges to other users to edit their blogs
 * Logged in users can view blog posts on their home page
 * Outside users can view blog posts within the search feature
 
 ## 4. Blogs
 * Blogs have their own unique handle/url
 * Blogs can be public or private with a password
+* Blogs can have editing privileges for other users
 
 ## 5. Posts
 * Posts can be of text, quotes, links, chats, audio, and videos
