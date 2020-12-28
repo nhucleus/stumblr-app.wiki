@@ -23,12 +23,14 @@ Schema for PostgresQL using Sequelize ORM.
 |-------------|:---------:|---------------------------------------|
 | id          |  integer  | not null, primary key                 |
 | userId      |  integer  | not null, indexed, foreign key        |
-| title       |   string  | not null, unique                      |
+| title       |   string  | not null                              |
 | handle      |   string  | not null, indexed, unique             |
 | isPrivate   |    enum   | not null, values: 'public', 'private' |
-| password    |   string  | N/A                                   |
+| password    |   string  | no constraints                        |
 | createdAt   |  datetime | not null                              |
 | updatedAt   |  datetime | not null                              |
+
+* userId references `Users` table
 
 
 ## `User Blogs`
@@ -39,6 +41,8 @@ Schema for PostgresQL using Sequelize ORM.
 | fullPrivileges        |    enum   | not null, values: 'yes', 'no' |
 | contributorPrivileges |    enum   | not null, values: 'yes', 'no' |
 | moderationPrivileges  |    enum   | not null, values: 'yes', 'no' |
+
+* userId references `Users` table
 
 
 ## `Posts`
@@ -61,9 +65,13 @@ Schema for PostgresQL using Sequelize ORM.
 | videoEmbedCode    |    text   | no constraints                                                               |
 | postStatus        |    enum   | not null, values: 'draft', 'published', 'scheduled', 'preview'               |
 | postType          |    enum   | not null, values: 'text', 'photo', 'quote', 'link', 'chat', 'audio', 'video' |
-| publishDate       |  datetime | no constraints                                                               |
+| publishDate       |  datetime | not null                                                                     |
 | createdAt         |  datetime | not null                                                                     |
 | updatedAt         |  datetime | not null                                                                     |
+
+* userId references `Users` table
+* blogId references `Blogs` table
+* unique audioFileId if file is uploaded
 
 
 ## `Images`
@@ -78,12 +86,21 @@ Schema for PostgresQL using Sequelize ORM.
 | createdAt   | datetime  | not null              |
 | updatedAt   | datetime  | not null              |
 
+* userId references `Users` table
+* Uploaded URL will be full size of image
+* smallSize will be a path to small size of uploaded image
+* mediumSize will be a path to medium size of uploaded image
+
 
 ## `Posts Images`
 | Column Name | Data Type | Details               |
 |-------------|:---------:|-----------------------|
 | postId      |  integer  | not null, foreign key |
 | imageId     |  integer  | not null, foreign key |
+
+* postId references `Posts` table
+* imageId references `Images` table
+
 
 ## `Tags`
 | Column Name | Data Type | Details               |
@@ -92,9 +109,14 @@ Schema for PostgresQL using Sequelize ORM.
 | name        |   string  | no constraints        |
 | slug        |   string  | indexed, unique       |
 
+* Slug will be unique value of name (i.e. name value: Stumblr Blog, slug value: stumblr-blog)
+
 
 ## `PostsTags`
 | Column Name | Data Type | Details               |
 |-------------|:---------:|-----------------------|
 | postId      |  integer  | not null, foreign key |
 | tagId       |  integer  | not null, foreign key |
+
+* postId references `Posts` table
+* tagId references `Tags` table
