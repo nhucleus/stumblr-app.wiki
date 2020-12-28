@@ -23,7 +23,7 @@ Schema for PostgresQL using Sequelize ORM.
 | Column Name | Data Type | Details                               |
 |-------------|:---------:|---------------------------------------|
 | id          |  integer  | not null, primary key                 |
-| userId      |  integer  | not null, indexed, foreign key        |
+| userId      |  integer  | not null, foreign key                 |
 | title       |   string  | not null                              |
 | handle      |   string  | not null, indexed, unique             |
 | isPrivate   |    enum   | not null, values: 'public', 'private' |
@@ -54,8 +54,8 @@ Schema for PostgresQL using Sequelize ORM.
 | Column Name       | Data Type | Details                                                                      |
 |-------------------|:---------:|------------------------------------------------------------------------------|
 | id                |  integer  | not null, primary key                                                        |
-| userId            |  integer  | not null, indexed, foreign key                                               |
-| blogId            |  integer  | not null, indexed, foreign key                                               |
+| userId            |  integer  | not null, foreign key                                                        |
+| blogId            |  integer  | not null, foreign key                                                        |
 | title             |   string  | no constraints                                                               |
 | body              |    text   | no constraints                                                               |
 | quote             |    text   | no constraints                                                               |
@@ -115,7 +115,7 @@ Schema for PostgresQL using Sequelize ORM.
 | name        |   string  | no constraints        |
 | slug        |   string  | indexed, unique       |
 
-* `slug` will be unique value of name (i.e. name value: Stumblr Blog, slug value: stumblr-blog)
+* `slug` will be unique value of tag name (i.e. name value: Stumblr Blog, slug value: stumblr-blog)
 
 
 ## `PostsTags`
