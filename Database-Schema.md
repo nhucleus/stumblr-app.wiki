@@ -129,13 +129,14 @@ Schema for PostgresQL using Sequelize ORM.
 
 
 ## `Likes`
-| Column Name | Data Type | Details                        |
-|-------------|:---------:|--------------------------------|
-| id          |  integer  | not null, primary key          |
-| userId      |  integer  | not null, foreign key          |
-| postId      |  integer  | not null, foreign key          |
-| createdAt   | datetime  | not null                       |
-| updatedAt   | datetime  | not null                       |
+| Column Name | Data Type | Details                                 |
+|-------------|:---------:|-----------------------------------------|
+| id          |  integer  | not null, primary key                   |
+| userId      |  integer  | not null, indexed, foreign key          |
+| postId      |  integer  | not null, indexed, foreign key          |
+| createdAt   | datetime  | not null                                |
+| updatedAt   | datetime  | not null                                |
 
 * `userId` references `Users` table
 * `postId` references `Posts` table
+* Unique index on `userId` and `postId` to only allow a post to be liked by a user once
