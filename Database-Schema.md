@@ -23,7 +23,7 @@ Schema for PostgresQL using Sequelize ORM.
 | Column Name | Data Type | Details                               |
 |-------------|:---------:|---------------------------------------|
 | id          |  integer  | not null, primary key                 |
-| userId      |  integer  | not null, foreign key                 |
+| ownerId     |  integer  | not null, foreign key                 |
 | title       |   string  | not null                              |
 | handle      |   string  | not null, indexed, unique             |
 | isPrivate   |    enum   | not null, values: 'public', 'private' |
@@ -31,7 +31,7 @@ Schema for PostgresQL using Sequelize ORM.
 | createdAt   |  datetime | not null                              |
 | updatedAt   |  datetime | not null                              |
 
-* `userId` references `Users` table and is the owner of the blog
+* `ownerId` references `Users` table and is the owner of the blog
 * `handle` will be a unique indexed key that is a URL handle identifier
 * `isPrivate` default value is `public`; if private, the blog is password protected
 
