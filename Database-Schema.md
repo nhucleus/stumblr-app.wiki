@@ -17,16 +17,6 @@ Schema for PostgresQL using Sequelize ORM.
 * unique email
 
 
-## `User Blogs`
-| Column Name           | Data Type | Details                       |
-|-----------------------|:---------:|-------------------------------|
-| id                    |  integer  | not null, primary key         |
-| userId                |  integer  | not null, foreign key         |
-| fullPrivileges        |    enum   | not null, values: 'yes', 'no' |
-| contributorPrivileges |    enum   | not null, values: 'yes', 'no' |
-| moderationPrivileges  |    enum   | not null, values: 'yes', 'no' |
-
-
 ## `Blogs`
 | Column Name | Data Type | Details                               |
 |-------------|:---------:|---------------------------------------|
@@ -38,6 +28,16 @@ Schema for PostgresQL using Sequelize ORM.
 | password    |   string  | N/A                                   |
 | createdAt   |  datetime | not null                              |
 | updatedAt   |  datetime | not null                              |
+
+
+## `User Blogs`
+| Column Name           | Data Type | Details                       |
+|-----------------------|:---------:|-------------------------------|
+| id                    |  integer  | not null, primary key         |
+| userId                |  integer  | not null, foreign key         |
+| fullPrivileges        |    enum   | not null, values: 'yes', 'no' |
+| contributorPrivileges |    enum   | not null, values: 'yes', 'no' |
+| moderationPrivileges  |    enum   | not null, values: 'yes', 'no' |
 
 
 ## `Posts`
