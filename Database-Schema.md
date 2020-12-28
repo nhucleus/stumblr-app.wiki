@@ -8,7 +8,8 @@ Schema for PostgresQL using Sequelize ORM.
 | lastName       | string    | not null                       |
 | lastIp         | string    | not null                       |
 | username       | string    | not null, indexed, unique      |
-| email          | string    | not null, indexed, unique      | 
+| email          | string    | not null, indexed, unique      |
+| profilePic     | string    | no constraints 
 | hashedPassword | string    | not null                       |
 | createdAt      | datetime  | not null                       |
 | updatedAt      | datetime  | not null                       |
