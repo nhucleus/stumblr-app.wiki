@@ -126,3 +126,16 @@ Schema for PostgresQL using Sequelize ORM.
 
 * `postId` references `Posts` table
 * `tagId` references `Tags` table
+
+
+## `Likes`
+| Column Name | Data Type | Details               |
+|-------------|:---------:|-----------------------|
+| id          |  integer  | not null, primary key |
+| userId      |  integer  | not null, foreign key |
+| postId      |  integer  | not null, foreign key |
+| createdAt   | datetime  | not null              |
+| updatedAt   | datetime  | not null              |
+
+* `userId` references `Users` table
+* `postId` references `Posts` table
