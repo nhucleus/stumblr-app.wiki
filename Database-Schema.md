@@ -14,9 +14,9 @@ Schema for PostgresQL using Sequelize ORM.
 | createdAt      | datetime  | not null                       |
 | updatedAt      | datetime  | not null                       |
 
-* unique username
-* unique email
-* profilePic will be URL to picture using [AWS](https://aws.amazon.com/s3/)
+* unique `username`
+* unique `email`
+* `profilePic` will be URL to picture using [AWS](https://aws.amazon.com/s3/)
 
 
 ## `Blogs`
@@ -31,9 +31,9 @@ Schema for PostgresQL using Sequelize ORM.
 | createdAt   |  datetime | not null                              |
 | updatedAt   |  datetime | not null                              |
 
-* userId references `Users` table and is the owner of the blog
-* handle will be a unique indexed key that is a URL handle identifier
-* isPrivate default value is `public`. If private, the blog is password protected
+* `userId` references `Users` table and is the owner of the blog
+* `handle` will be a unique indexed key that is a URL handle identifier
+* `isPrivate` default value is `public`; if private, the blog is password protected
 
 
 ## `User Blogs`
@@ -45,9 +45,9 @@ Schema for PostgresQL using Sequelize ORM.
 | contributorPrivileges |    enum   | not null, values: 'yes', 'no' |
 | moderationPrivileges  |    enum   | not null, values: 'yes', 'no' |
 
-* userId references `Users` table
-* fullPrivileges default value is `no`
-* contributorPrivileges default value is `yes` (Contributors can write posts, but can't publish them)
+* `userId` references `Users` table
+* `fullPrivileges` default value is `no`
+* `contributorPrivileges` default value is `yes` (Contributors can write posts, but can't publish them)
 
 
 ## `Posts`
@@ -74,10 +74,10 @@ Schema for PostgresQL using Sequelize ORM.
 | createdAt         |  datetime | not null                                                                     |
 | updatedAt         |  datetime | not null                                                                     |
 
-* userId references `Users` table
-* blogId references `Blogs` table
-* audioFile will be URL to file using [AWS](https://aws.amazon.com/s3/)
-* publishDate will be a selected date for when a post is to be published, default value will be NOW
+* `userId` references `Users` table
+* `blogId` references `Blogs` table
+* `audioFile` will be URL to file using [AWS](https://aws.amazon.com/s3/)
+* `publishDate` will be a date for when a post is to be published; default value is NOW
 
 
 ## `Images`
@@ -92,10 +92,10 @@ Schema for PostgresQL using Sequelize ORM.
 | createdAt   | datetime  | not null              |
 | updatedAt   | datetime  | not null              |
 
-* userId references `Users` table
-* Uploaded URL will be full size of image
-* smallSize will be a path to small size of uploaded image
-* mediumSize will be a path to medium size of uploaded image
+* `userId` references `Users` table
+* Uploaded `url` will be the full size of image
+* `smallSize` will be a path to small size of uploaded image
+* `mediumSize` will be a path to medium size of uploaded image
 
 
 ## `Posts Images`
@@ -104,8 +104,8 @@ Schema for PostgresQL using Sequelize ORM.
 | postId      |  integer  | not null, foreign key |
 | imageId     |  integer  | not null, foreign key |
 
-* postId references `Posts` table
-* imageId references `Images` table
+* `postId` references `Posts` table
+* `imageId` references `Images` table
 
 
 ## `Tags`
@@ -115,7 +115,7 @@ Schema for PostgresQL using Sequelize ORM.
 | name        |   string  | no constraints        |
 | slug        |   string  | indexed, unique       |
 
-* Slug will be unique value of name (i.e. name value: Stumblr Blog, slug value: stumblr-blog)
+* `slug` will be unique value of name (i.e. name value: Stumblr Blog, slug value: stumblr-blog)
 
 
 ## `PostsTags`
@@ -124,5 +124,5 @@ Schema for PostgresQL using Sequelize ORM.
 | postId      |  integer  | not null, foreign key |
 | tagId       |  integer  | not null, foreign key |
 
-* postId references `Posts` table
-* tagId references `Tags` table
+* `postId` references `Posts` table
+* `tagId` references `Tags` table
