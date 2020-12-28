@@ -16,6 +16,7 @@ Schema for PostgresQL using Sequelize ORM.
 
 * unique username
 * unique email
+* profilePic will be URL to picture using [AWS](https://aws.amazon.com/s3/)
 
 
 ## `Blogs`
@@ -30,7 +31,9 @@ Schema for PostgresQL using Sequelize ORM.
 | createdAt   |  datetime | not null                              |
 | updatedAt   |  datetime | not null                              |
 
-* userId references `Users` table
+* userId references `Users` table and is the owner of the blog
+* handle will be a unique indexed key that is a URL handle identifier
+* isPrivate default value is `public`. If private, the blog is password protected
 
 
 ## `User Blogs`
@@ -43,6 +46,8 @@ Schema for PostgresQL using Sequelize ORM.
 | moderationPrivileges  |    enum   | not null, values: 'yes', 'no' |
 
 * userId references `Users` table
+* fullPrivileges default value is `no`
+* contributorPrivileges default value is `yes` (Contributors can write posts, but can't publish them)
 
 
 ## `Posts`
@@ -61,7 +66,7 @@ Schema for PostgresQL using Sequelize ORM.
 | chatTitle         |    text   | no constraints                                                               |
 | chatBody          |    text   | no constraints                                                               |
 | audioExternalLink |   string  | no constraints                                                               |
-| audioFileId       |  integer  | unique                                                                       |
+| audioFile         |   string  | no constraints                                                               |
 | videoEmbedCode    |    text   | no constraints                                                               |
 | postStatus        |    enum   | not null, values: 'draft', 'published', 'scheduled', 'preview'               |
 | postType          |    enum   | not null, values: 'text', 'photo', 'quote', 'link', 'chat', 'audio', 'video' |
@@ -71,7 +76,8 @@ Schema for PostgresQL using Sequelize ORM.
 
 * userId references `Users` table
 * blogId references `Blogs` table
-* unique audioFileId if file is uploaded
+* audioFile will be URL to file using [AWS](https://aws.amazon.com/s3/)
+* publishDate will be a selected date for when a post is to be published, default value will be NOW
 
 
 ## `Images`
