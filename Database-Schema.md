@@ -19,15 +19,15 @@ Schema for PostgresQL using Sequelize ORM.
 
 
 ## `Posts`
-| Column Name | Data Type | Details               |
-|-------------|:---------:|-----------------------|
-| id          |  integer  | not null, primary key |
-| userId      |  integer  | not null, foreign key |
-| title       |   string  | no constraints        |
-| body        | text      | no constraints        |
-| urlImage    | string    | no constraints        |
-| urlMusic    | string    | no constraints        |
-| tags        | string    | no constraints        |
+| Column Name | Data Type | Details                         |
+|-------------|:---------:|---------------------------------|
+| id          |  integer  | not null, primary key           |
+| userId      |  integer  | not null, foreign key           |
+| title       |   string  | no constraints                  |
+| body        | text      | no constraints                  |   
+| urlContent  | string    | no constraints                  |
+| type        | ENUM      | values: 'text', 'image', 'audio'| 
+| tags        | string    | no constraints                  |
 
 * Unique index on `userId`
 
