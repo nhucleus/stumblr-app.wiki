@@ -48,5 +48,6 @@ Schema for PostgresQL using Sequelize ORM.
 | id          |  integer  | not null, primary key |
 | userId      |  integer  | not null, foreign key |
 | postId      |  integer  | not null, foreign key |
+| text        |   text    | not null
 
 * Unique index on `postId`
