@@ -15,7 +15,7 @@ Schema for PostgresQL using Sequelize ORM.
 
 * unique `username`
 * unique `email`
-* `profilePic` will be URL to picture using [AWS](https://aws.amazon.com/s3/)
+* `avatar` will be URL to picture using [AWS](https://aws.amazon.com/s3/)
 
 
 ## `Posts`
